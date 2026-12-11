@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Docker Login
-        run: docker login -u carg1984 -p ${{ secrets.DOCKERHUBCHAO_PATH }}
+        run: docker login -u carg1984 -p ${{ secrets.DOCKERHUB_PATH }}
       
       - name: Build image
         run: |
