@@ -4,7 +4,8 @@ kind: Deployment
 metadata:
   name: ms-chao
   labels:
-    app: ms-chao app.kubernetes.io/part-of: proyecto-final
+    app: ms-chao 
+    app.kubernetes.io/part-of: proyecto-final
 
 spec:
   selector:
