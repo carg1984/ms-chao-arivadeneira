@@ -1,11 +1,14 @@
 import os
+import signal
+import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 PORT = int(os.environ.get("PORT", "8000"))
 
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-       if self.path == "/chao":
+        if self.path == "/chao":
             self.responder(200, "Chao Proyecto Final")
         elif self.path == "/live":
             self.responder(200, "Vivo")
@@ -21,4 +24,5 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-HTTPServer(("0.0.0.0", 8000), HelloWorldHandler).serve_forever()
+signal.signal(signal.SIGTERM, lambda signum, frame: sys.exit(0))
+HTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
